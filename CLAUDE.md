@@ -1,5 +1,6 @@
 # Skills and execution boundaries
 
+- When you open a GitHub pull request, including a draft, assign it to `xnoto` in the Assignees field.
 - Load `context7` when library or framework documentation is needed; do not load it for unrelated work. Use Claude's native Skill tool, or read the installed `skills/context7/SKILL.md` relative to this file if discovery is unavailable.
 - Load `context-mode-routing-policy` before using context-mode to process large output, analyze files, or index public web content. The same relative-file fallback applies. If the policy cannot be loaded, use the dedicated task tools instead of context-mode execution. This policy supplements, rather than shadows, the existing plugin's `context-mode` skill.
 - Skills are instructions, not tool installation or permission grants. Use only tools present in the current registry. If a required MCP is unavailable, disclose the limitation and use an approved read-only alternative; do not silently install packages, change configuration, or bypass a denied tool.
