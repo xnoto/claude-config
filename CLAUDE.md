@@ -1,6 +1,12 @@
-# Skills and execution boundaries
+## Shared operating policy
 
-- When you open a GitHub pull request, including a draft, assign it to `xnoto` in the Assignees field.
+- Keep ordinary read-only work within the requested scope and budget. Before a consequential action (merge, publication, deployment, live mutation, privilege change, sensitive transfer, or spend beyond the agreed budget), show the operation, exact target, material effects, and destination if applicable. Obtain approval for that action before executing it. Stop if the target or authority is unresolved. Never use a fallback to bypass a denial, an approval gate, or the intended identity or environment.
+- Keep always-loaded guidance to rules that change decisions. Load workflow details on demand from the relevant skill or authoritative document. Shared policy should produce the same decisions across Claude Code, Codex, and OpenCode; keep only necessary native tool, identity, or capability differences in client-specific guidance.
+- For consequential tooling and controlled evaluations, report only the metadata needed to explain the result: effective client/config revision when known, route and target scope, fallback, approval outcome, and validation status. Mark unknowns explicitly. Do not retain or publish raw prompts, tool arguments or results, private payloads, or secrets; do not enable telemetry merely to produce this summary.
+- Open every GitHub PR as a **draft** and assign it to `xnoto`. Do not request review or mark it ready until the change is reviewable and all applicable CI for the current PR revision has passed. Keep it draft if expected CI is pending, failing, blocked, or missing; verify whether CI applies before treating no checks as intentional. If none applies, say **no CI configured for this change**, not **CI passed**. If CI only runs after the PR is marked ready, report the blocker rather than bypassing the gate. Readiness and review do not authorize merge, publication, or deployment.
+
+## Skills and execution boundaries
+
 - Load `context7` when library or framework documentation is needed; do not load it for unrelated work. Use Claude's native Skill tool, or read the installed `skills/context7/SKILL.md` relative to this file if discovery is unavailable.
 - Load `context-mode-routing-policy` before using context-mode to process large output, analyze files, or index public web content. The same relative-file fallback applies. If the policy cannot be loaded, use the dedicated task tools instead of context-mode execution. This policy supplements, rather than shadows, the existing plugin's `context-mode` skill.
 - Skills are instructions, not tool installation or permission grants. Use only tools present in the current registry. If a required MCP is unavailable, disclose the limitation and use an approved read-only alternative; do not silently install packages, change configuration, or bypass a denied tool.
@@ -33,11 +39,11 @@ The load-bearing usage instructions are restated here.
 
 **Terraform/OpenTofu docs**: query the registry for current provider and module versions *before* generating configuration, and pin what you generate.
 
-**Apify (`mcp__apify__*`)**: search the store first — a relevant Actor usually exists — prefer Actors with higher usage or ratings, and always check an Actor's input schema before running it.
+**Apify (`mcp__apify__*`)**: Use Apify only when ordinary research cannot deliver the structured result. Check pricing and approval before running a paid Actor, search for a suitable Actor, verify its input schema, and bound the run and dataset reads (apply price and radius filters when relevant). Never send credentials, private URLs, or account cookies.
 
 ## Codebase Memory routing
 
-`codebase-memory` is a local, derived code-discovery index served by the MCP gateway. Use it only for repositories below `~/git`, and index each repository explicitly rather than indexing the parent directory. Keep shared graph-artifact persistence disabled so repository source is not modified. Indexing changes local derived state and requires confirmation. Its local index can be stale or incomplete; use GitHub for exact file reads, remote branch heads, repository writes, and freshness-critical claims.
+`codebase-memory` is a local, derived code-discovery index served by the workstation gateway. Use it only for individual repositories below `~/git`; never index the parent directory. Ask before first-time indexing or an explicit manual reindex. Existing indexes may refresh automatically without per-refresh approval. Keep shared graph-artifact persistence disabled. Check the live tool and index status before relying on results. Verify exact local text with native file reads and remote text or freshness-critical facts through the authorized GitHub/Git route. An index result is not authorization to write.
 
 ## Bounded specialist delegation
 
