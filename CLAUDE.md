@@ -39,7 +39,7 @@ The load-bearing usage instructions are restated here.
 
 **Terraform/OpenTofu docs**: query the registry for current provider and module versions *before* generating configuration, and pin what you generate.
 
-**Apify (`mcp__apify__*`)**: Use Apify only when ordinary research cannot deliver the structured result. Check pricing and approval before running a paid Actor, search for a suitable Actor, verify its input schema, and bound the run and dataset reads (apply price and radius filters when relevant). Never send credentials, private URLs, or account cookies.
+**Apify (`mcp__apify__*`)**: Use Apify only when ordinary research cannot deliver the structured result. Check pricing and approval before running a paid Actor, search for a suitable Actor, verify its input schema, and bound the run and dataset reads (apply price and radius filters when relevant). Send only generic buyer/research queries to Apify. Never send credentials, private URLs, or account cookies.
 
 ## Codebase Memory routing
 
