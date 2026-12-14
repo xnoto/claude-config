@@ -18,7 +18,7 @@
   "enabledPlugins": {
     "claude-mem@thedotmack": true,
     "context-mode@context-mode": true,
-    "hatch-toolkit@hatch1fy": true
+    "hatch-devops@hatch-agentic-coding": true
   },
   "extraKnownMarketplaces": {
     "thedotmack": {
@@ -35,11 +35,12 @@
         "ref": "v1.0.169"
       }
     },
-    "hatch1fy": {
+    "hatch-agentic-coding": {
       "source": {
-        "source": "directory",
-        "path": "~/git/hatch1fy/opencode-toolkit/dist/claude"
-      }
+        "source": "github",
+        "repo": "Hatch1fy/hatch-agentic-coding"
+      },
+      "autoUpdate": true
     }
   }
 }

@@ -54,14 +54,25 @@ publication and owner-run installation, a new client session and controlled
 routing/discovery checks remain separate verification steps. Do not run
 installation, service actions, or credentialed probes merely to validate source.
 
-## Hatch toolkit plugin
+## Hatch DevOps plugin
 
-`hatch-toolkit@hatch1fy` comes from a `directory` marketplace at
-`~/git/hatch1fy/opencode-toolkit/dist/claude`. That directory is generated and
-git-ignored, so run `make export-claude` in that checkout once to create it and
-install the plugin. Its `SessionStart` hook regenerates it only while the
-checkout is on `main`. If the directory is missing, Claude Code cannot load the
-plugin.
+User settings enable only `hatch-devops@hatch-agentic-coding` from the private
+`Hatch1fy/hatch-agentic-coding` marketplace, with automatic updates enabled.
+Installation and updates need Git credentials authorized for that repository.
+This does not install the Hatch bundle or the separate `hatch-mcp` plugin.
+
+After applying the user settings, check `/plugin` in a fresh session. If the
+plugin is missing, add the marketplace if it is not listed, then install the
+plugin at user scope:
+
+```sh
+claude plugin marketplace add Hatch1fy/hatch-agentic-coding
+claude plugin install hatch-devops@hatch-agentic-coding --scope user
+```
+
+Use `/plugin` to confirm the new plugin is enabled and uninstall the old
+`hatch-toolkit@hatch1fy` at its installed scope if it is still listed. No local
+toolkit checkout or generated marketplace is needed.
 
 ## Deploying a change
 
